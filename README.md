@@ -1,0 +1,60 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.webp">
+    <img src="assets/logo-light.webp" width="540" alt="Papilio Security">
+  </picture>
+  <h1>Papilio Security</h1>
+  <p>Typed security tools for modular Python applications.</p>
+  <p>
+    <a href="CHANGELOG.md"><img alt="Development version 0.1.0.dev0" src="https://img.shields.io/badge/version-0.1.0.dev0-4155DD"></a>
+    <a href="docs/README.md"><img alt="Python 3.11–3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
+    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
+  </p>
+  <p>
+    <a href="docs/README.md">Documentation</a> ·
+    <a href="CHANGELOG.md">Changelog</a> ·
+    <a href="README.fa.md">فارسی</a>
+  </p>
+</div>
+
+Papilio Security is a standalone Python library in the Papilio ecosystem.
+The passwords extra hashes new credentials with Argon2id and returns a
+replacement for an older supported hash after a successful sign-in.
+
+## Try passwords
+
+Use Python 3.11–3.14 and install the extra from the development checkout.
+
+```bash
+python -m pip install '.[passwords]'
+```
+
+Save this as `example.py` and run `python example.py`.
+
+```python
+from papilio_security.passwords import Passwords
+
+passwords = Passwords()
+password = "a local demo password"
+stored_hash = passwords.hash(password)
+print(passwords.verify_and_update(password, stored_hash))
+```
+
+The example prints `(True, None)`. Follow the [passwords guide](docs/passwords.md)
+to enable bcrypt migration or use bounded workers from an async app.
+
+## Papilio ecosystem
+
+| Project | Use it for |
+| --- | --- |
+| [Papilio API](https://github.com/amupouya/papilio-api) | Typed HTTP controllers, request validation, and responses. |
+| [Papilio DB](https://github.com/amupouya/papilio-db) | Relational databases, repositories, and scoped sessions. |
+| [Papilio Search](https://github.com/amupouya/papilio-search) | Typed async search with Elasticsearch and Typesense. |
+| [Papilio Tasks](https://github.com/amupouya/papilio-tasks) | Background jobs, scheduled work, and events. |
+| [Papilio Tools](https://github.com/amupouya/papilio-tools) | File I/O, settings, localization, and caching. |
+
+[Release announcements on Telegram](https://t.me/papilio_framework)
+
+## License
+
+Papilio Security is released under the [MIT license](LICENSE).

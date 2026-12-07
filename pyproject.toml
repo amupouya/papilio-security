@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.32,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "papilio-security"
+version = "0.1.0.dev0"
+description = "Typed security tools for modular Python applications"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+passwords = ["pwdlib[argon2]>=0.4.2,<0.5"]
+passwords-bcrypt = ["pwdlib[argon2,bcrypt]>=0.4.2,<0.5"]
+passwords-async = ["papilio-security[passwords]", "papilio-tools>=0.1,<1"]
+
+[dependency-groups]
+build = ["build>=1.2,<2", "twine>=6,<8"]
+test = ["pytest>=9,<10"]
+dev = [
+    { include-group = "build" },
+    { include-group = "test" },
+    "pyright>=1.1.390,<2",
+    "ruff>=0.15,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["papilio_security"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "assets",
+    "docs",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.fa.md",
+    "README.md",
+    "papilio_security",
+    "pyproject.toml",
+    "tests",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.Any" = { msg = "Use an explicit type or native adapter contract." }
+"typing_extensions.Any" = { msg = "Use an explicit type or native adapter contract." }
+
+[tool.pyright]
+include = ["papilio_security", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
