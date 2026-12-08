@@ -3,6 +3,8 @@
 Use Python 3.11 through 3.14. Choose the [passwords guide](passwords.md)
 for sign-up, login, bcrypt migration, and asynchronous applications.
 Use the [opaque tokens guide](tokens.md) for reset links and API keys.
+See [token lifecycles](token-flows.md) for invitations, email verification,
+and refresh rotation with application-owned storage.
 Use [JWT and JWKS](jwt.md) to verify signed claims from a trusted issuer.
 
 ## Signature verification

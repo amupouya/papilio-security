@@ -41,3 +41,4 @@
   profile, with a fixed key or a cached JWKS endpoint.
 - Issue optional HMAC-backed opaque tokens with caller-owned key rotation
   while preserving existing version-one tokens.
+- Document invitations, email verification, and refresh rotation and replay.

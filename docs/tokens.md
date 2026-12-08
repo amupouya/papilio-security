@@ -194,3 +194,6 @@ stored digest alone cannot be migrated to a new key.
 migration keep both codecs available for existing records, select the
 matching version, and issue new credentials with the keyed codec. Do not
 retry failed verification with the other codec.
+
+For invitations, email verification, and refresh replay, see
+[token lifecycles](token-flows.md).

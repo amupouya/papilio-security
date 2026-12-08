@@ -1,6 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
+from runpy import run_path
 from sqlite3 import IntegrityError, connect
 from threading import Barrier
 
@@ -140,3 +141,9 @@ def test_api_key_is_reusable_until_expiry_or_revocation(database: Path) -> None:
     with closing(connect(database)) as db, db:
         db.execute("UPDATE api_keys SET revoked = 1 WHERE id = ?", (issued.id,))
     assert _api_scope(database, issued.token, now=100) is None
+
+
+def test_refresh_replay_revokes_family(capsys: pytest.CaptureFixture[str]) -> None:
+    example = Path(__file__).resolve().parents[3] / "docs" / "refresh.py"
+    run_path(str(example), run_name="__main__")
+    assert capsys.readouterr().out == "True\nTrue\nTrue\n"
