@@ -89,40 +89,7 @@ bcrypt migration, install both extras and pass
 
 ## Register with Dishka
 
-In a project that already uses Dishka, register a factory in the application's
-provider. The factory can apply the application's own password settings, and
-`Scope.APP` shares the resulting service across requests and other scopes.
-
-```python
-from dishka import Provider, Scope
-
-from papilio_security.pwd import Passwords
-
-
-def make_passwords() -> Passwords:
-    return Passwords()
-
-
-provider = Provider(scope=Scope.APP)
-provider.provide(make_passwords)
-```
-
-
-With an async container, a generator factory can give the service and its
-worker pool the same application lifetime. Close the container on shutdown.
-
-```python
-from collections.abc import AsyncIterator
-
-from dishka import Provider, Scope, provide
-from papilio_tools.asyncio import thread
-
-from papilio_security.pwd.asyncio import AsyncPasswords
-
-
-class AccountsProvider(Provider):
-    @provide(scope=Scope.APP)
-    async def passwords(self) -> AsyncIterator[AsyncPasswords]:
-        async with thread.pool(2) as pool:
-            yield AsyncPasswords(pool)
-```
+Use the optional [AsyncPasswordsProvider](dishka.md#async-passwords) to
+manage one worker pool per async container. If the application owns the
+pool already, keep its existing lifecycle and register a factory for
+`AsyncPasswords(pool)`.

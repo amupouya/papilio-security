@@ -12,3 +12,6 @@ Use the [opaque tokens guide](tokens.md) for reset links and API keys.
 
 See the [contributor guide](../CONTRIBUTING.md) to verify the checkout and
 build the distributions.
+
+Use the [Dishka guide](dishka.md) for the application-scoped password pool,
+separate token purposes, and native signing factories.

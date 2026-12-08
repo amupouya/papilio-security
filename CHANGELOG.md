@@ -14,3 +14,5 @@
 - Add a Stripe signing verifier backed by the official SDK as an optional extra.
 - Add Slack and Discord verification with a configurable timestamp window,
   and standalone HMAC and Ed25519 verifiers for application-defined messages.
+- Add an optional Dishka provider for an application-scoped password pool
+  and composition examples for tokens and signing.
