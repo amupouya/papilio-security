@@ -6,10 +6,10 @@ plaintext, and ordered context produce the same ciphertext. That exposes
 equality. Use [XChaCha20-Poly1305](xchacha.md) when you need ordinary
 encryption with a fresh random nonce.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[siv]'
+python -m pip install 'papilio-security[siv]'
 ```
 
 Save this as `example.py` and run `python example.py`. It prints `True`.

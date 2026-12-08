@@ -1,9 +1,9 @@
 # Verify Discord interactions
 
-Install the Ed25519 extra from the development checkout.
+Install the Ed25519 extra from PyPI.
 
 ```bash
-python -m pip install '.[ed]'
+python -m pip install 'papilio-security[ed]'
 ```
 
 Configure `DiscordVerifier` with the public key from your Discord app. A

@@ -1,9 +1,9 @@
 # Verify Stripe webhooks
 
-Install the Stripe adapter and its official SDK from the development checkout.
+Install the Stripe adapter and its official SDK from PyPI.
 
 ```bash
-python -m pip install '.[stripe]'
+python -m pip install 'papilio-security[stripe]'
 ```
 
 Use `StripeVerifier` with the original UTF-8 request body and the

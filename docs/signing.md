@@ -10,7 +10,7 @@ body and the value of the `X-Hub-Signature-256` header. The verifier is part
 of the base package. It does not import an HTTP framework or read settings
 for you. [GitHub webhook validation](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries)
 
-From the development checkout, install it with `python -m pip install .`.
+Install it from PyPI with `python -m pip install papilio-security`.
 Save this example as `webhook.py` and run `python webhook.py`. It uses
 GitHub's published test values and prints `True`, then `False` for the
 modified body.

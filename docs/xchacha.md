@@ -5,10 +5,10 @@ context and a random nonce without coordinating counters between workers.
 Choose the algorithm when defining the storage or protocol format. Its
 24-byte nonce is not compatible with `ChaChaBox` and its 12-byte nonce.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[xchacha]'
+python -m pip install 'papilio-security[xchacha]'
 ```
 
 Save this as `example.py` and run `python example.py`. It prints the recovered

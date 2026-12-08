@@ -6,10 +6,10 @@ policy. Token helpers do not write to storage.
 
 ## Set up TOTP
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[totp]'
+python -m pip install 'papilio-security[totp]'
 ```
 
 Generate a secret with `Totp.generate_secret()` and present

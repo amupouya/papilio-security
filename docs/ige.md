@@ -4,10 +4,10 @@ Use this adapter only with an existing format that requires AES-256-IGE.
 It processes raw blocks through `cryptg` and does not authenticate data.
 Use [AES-GCM](aead.md) or [XChaCha20-Poly1305](xchacha.md) for new data formats.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[ige]'
+python -m pip install 'papilio-security[ige]'
 ```
 
 Save this as `example.py` and run `python example.py`. It prints `True`.

@@ -7,7 +7,7 @@ own trusted configuration, never from the message being verified.
 
 ## HMAC
 
-The base install (`python -m pip install .` from the checkout) supports
+The base install (`python -m pip install papilio-security` from PyPI) supports
 HMAC-SHA-256 by default. Select `sha224`, `sha384`, or `sha512` through
 `algorithm=` when your format requires it. Pass a full binary digest,
 decoding the wire format first if needed.
@@ -29,7 +29,7 @@ print(verifier.verify(b"Other message", signature))
 
 ## Ed25519
 
-Install `python -m pip install '.[ed]'` from the checkout. The verifier
+Install `python -m pip install 'papilio-security[ed]'` from PyPI. The verifier
 uses the producer's trusted public key, not its private key. Pass a native
 `Ed25519PublicKey` or its raw 32-byte representation. The signature is a
 detached binary value, not hex or base64.

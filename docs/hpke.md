@@ -4,10 +4,10 @@ Use HPKE to send an encrypted message to a recipient without sharing a
 secret key with the sender. Start with the recipient's trusted public key.
 Only the recipient needs the matching private key.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[hpke]'
+python -m pip install 'papilio-security[hpke]'
 ```
 
 Save this as `example.py` and run `python example.py`. It prints

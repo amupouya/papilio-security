@@ -3,7 +3,7 @@
 Use `StandardWebhookVerifier` for the symmetric `v1` signature defined by
 Standard Webhooks. The same verifier works with GitLab signing tokens because
 GitLab sends this format. Install the base package from the development
-checkout with `python -m pip install .`.
+package with `python -m pip install papilio-security`.
 
 [Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md)
 · [GitLab signing tokens](https://docs.gitlab.com/user/project/integrations/webhooks/#signing-tokens)

@@ -5,10 +5,10 @@ recover a small stored secret or read existing Fernet ciphertext. The
 adapter keeps the native Fernet format and uses the installed
 `cryptography` backend.
 
-Install from the development checkout.
+Install from PyPI.
 
 ```bash
-python -m pip install '.[fernet]'
+python -m pip install 'papilio-security[fernet]'
 ```
 
 ## Encrypt and rotate a value

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-security"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Typed security tools for modular Python applications"
 readme = "README.md"
 license = "MIT"
@@ -12,13 +12,19 @@ license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = []
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
 ]
+
+[project.urls]
+Source = "https://github.com/amupouya/papilio-security"
+Documentation = "https://github.com/amupouya/papilio-security/blob/main/docs/README.md"
+Changelog = "https://github.com/amupouya/papilio-security/blob/main/CHANGELOG.md"
+Issues = "https://github.com/amupouya/papilio-security/issues"
 
 [project.optional-dependencies]
 passwords = ["pwdlib[argon2]>=0.4.2,<0.5"]

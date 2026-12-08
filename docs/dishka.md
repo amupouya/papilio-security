@@ -5,10 +5,10 @@ the application still owns settings, keys, request handling, and persistence.
 
 ## Async passwords
 
-Install the integration from the development checkout.
+Install the integration from PyPI.
 
 ```bash
-python -m pip install '.[passwords-dishka]'
+python -m pip install 'papilio-security[passwords-dishka]'
 ```
 
 Save as `passwords.py` and run `python passwords.py`. It prints `True`.

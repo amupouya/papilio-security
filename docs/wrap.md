@@ -4,10 +4,10 @@ Use AES-KW or AES-KWP to protect cryptographic key material without
 constructing a JWE message or depending on a cloud KMS. Keep the wrapping
 key separate from the wrapped bytes.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[wrap]'
+python -m pip install 'papilio-security[wrap]'
 ```
 
 Save this as `example.py` and run `python example.py`. It prints `True`.

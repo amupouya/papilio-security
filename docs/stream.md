@@ -4,10 +4,10 @@ Use Secretstream when a file or another byte stream should be processed in
 bounded chunks. Use [XChaCha20-Poly1305](xchacha.md) instead for independent
 records you need to open in any order.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[secretstream]'
+python -m pip install 'papilio-security[secretstream]'
 ```
 
 Save this as `example.py` and run `python example.py`. It prints `first` and

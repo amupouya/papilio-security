@@ -4,10 +4,10 @@ Use AES-GCM, AES-GCM-SIV, or ChaCha20-Poly1305 when encrypted data must also bel
 to a specific record, tenant, or field. All authenticate optional associated data
 (`aad`) without encrypting it.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[aead]'
+python -m pip install 'papilio-security[aead]'
 ```
 
 ## AES-GCM

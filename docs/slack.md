@@ -1,9 +1,9 @@
 # Verify Slack requests
 
-Install the optional Slack adapter from the development checkout.
+Install the optional Slack adapter from PyPI.
 
 ```bash
-python -m pip install '.[slack]'
+python -m pip install 'papilio-security[slack]'
 ```
 
 Construct `SlackVerifier` once with your app's signing secret. Pass the

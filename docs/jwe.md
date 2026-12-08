@@ -5,10 +5,10 @@ Each message gets a fresh content-encryption key. A separate application
 key wraps that key. The result is a five-part, URL-safe string that you can
 store or pass directly to another JWE implementation.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[jwe]'
+python -m pip install 'papilio-security[jwe]'
 ```
 
 Save this as `example.py` and run `python example.py`. It prints `True`.

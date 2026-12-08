@@ -4,10 +4,10 @@ Use Vault Transit to encrypt with a named key managed by Vault. The
 application supplies a configured [hvac client](https://python-hvac.org/en/stable/)
 and keeps its normal credential, timeout, and transport settings.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[kms-vault]'
+python -m pip install 'papilio-security[kms-vault]'
 ```
 
 Save this as `example.py`. Set `VAULT_ADDR` and `VAULT_TOKEN`, enable the

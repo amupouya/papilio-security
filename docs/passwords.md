@@ -6,10 +6,10 @@ decides its password policy, and maps login outcomes to its own responses.
 
 ## Sign up and verify
 
-Install the extra from the development checkout with Python 3.11 or later.
+Install the extra from PyPI with Python 3.11 or later.
 
 ```bash
-python -m pip install '.[passwords]'
+python -m pip install 'papilio-security[passwords]'
 ```
 
 Save this as `example.py` and run `python example.py`.
@@ -37,7 +37,7 @@ give callers the applicable login-failure response.
 ## Migrate stored bcrypt hashes
 
 ```bash
-python -m pip install '.[passwords-bcrypt]'
+python -m pip install 'papilio-security[passwords-bcrypt]'
 ```
 
 Create `Passwords(legacy_bcrypt=True)` at startup. Existing bcrypt hashes
@@ -110,7 +110,7 @@ first and writes every new or replacement hash.
 Install the async passwords extra.
 
 ```bash
-python -m pip install '.[passwords-async]'
+python -m pip install 'papilio-security[passwords-async]'
 ```
 
 Open one dedicated pool during application startup and share it across

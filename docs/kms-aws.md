@@ -5,10 +5,10 @@ AWS Encryption SDK obtains a fresh data key from KMS, encrypts the data
 locally, and embeds the encrypted data key in its native message format.
 KMS calls do not include the application plaintext.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[kms-aws]'
+python -m pip install 'papilio-security[kms-aws]'
 ```
 
 Save this as `example.py`. Configure AWS credentials with access to

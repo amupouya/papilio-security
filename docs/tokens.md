@@ -2,8 +2,8 @@
 
 Use `papilio_security.tokens` for reset links, invitations, or API keys. The
 base package is enough to issue and match tokens. Install the development
-checkout with `python -m pip install .`. For the password reset example,
-install `python -m pip install '.[passwords]'` instead.
+package with `python -m pip install papilio-security`. For the password reset example,
+install `python -m pip install 'papilio-security[passwords]'` instead.
 
 Create one `Tokens` instance per purpose at application startup. `issue()`
 returns the URL-safe `token` to deliver, its public lookup `id`, and the

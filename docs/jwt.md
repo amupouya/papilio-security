@@ -5,10 +5,10 @@ a trusted issuer. Choose the issuer, audience, and allowed signing
 algorithms in application configuration. Never select them from a token
 the application has not verified.
 
-Install the extra from the development checkout.
+Install the extra from PyPI.
 
 ```bash
-python -m pip install '.[jwt]'
+python -m pip install 'papilio-security[jwt]'
 ```
 
 ## Fixed verification key

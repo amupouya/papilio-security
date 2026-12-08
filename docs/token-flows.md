@@ -25,7 +25,7 @@ without changing the transaction boundary.
 
 ## Refresh rotation and replay
 
-Install the base checkout with `python -m pip install .`. Run
+Install the base package with `python -m pip install papilio-security`. Run
 `python docs/refresh.py`. The [SQLite example](refresh.py) prints three
 `True` values: the first refresh rotates, a repeat of the old token is
 rejected, and a replay revokes the family so the replacement is also
