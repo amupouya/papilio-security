@@ -34,6 +34,7 @@ def test_installed_wheel_exposes_a_typed_package() -> None:
         ("crypto.siv", "cryptography", "siv"),
         ("crypto.wrap", "cryptography", "wrap"),
         ("crypto.vault", "hvac", "kms-vault"),
+        ("tokens.jwt", "jwt", "jwt"),
     ],
 )
 def test_optional_import_explains_how_to_install(module: str, dependency: str, extra: str) -> None:
