@@ -46,9 +46,11 @@ totp = ["pyotp>=2.12.4,<3"]
 audit = ["pip-audit>=2.10,<3"]
 build = ["build>=1.2,<2", "twine>=6,<8"]
 test = ["pytest>=9,<10"]
+asvs-test = ["papilio-api[fastapi]>=0.1.1,<0.2", "httpx>=0.29,<1"]
 dev = [
     { include-group = "build" },
     { include-group = "test" },
+    { include-group = "asvs-test" },
     "botocore-stubs>=1.43,<2",
     "pyright>=1.1.390,<2",
     "ruff>=0.15,<1",

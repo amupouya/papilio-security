@@ -46,8 +46,10 @@ deployment must tolerate clock skew.
 Recovery codes need only the base package. Generate the HMAC key once
 with `RecoveryCodes.generate_key()` and keep it outside the database.
 Save each returned `verifier` with its account. Deliver the raw code
-only once. Codes contain 80 bits of random material and can be entered
-with or without the displayed separators.
+only once. The default uses 120 bits of random material. Configure
+`entropy_bytes` when you need a different length, with at least 14 bytes
+(112 bits) for this keyed lookup profile. Enter codes with or without
+the displayed separators.
 
 Save this as `recovery_example.py` and run it. It prints `True` for the
 first submission and `False` for reuse.
@@ -79,6 +81,22 @@ Rate-limit failed attempts, scope lookup to the expected account, and
 make the recovery state change in the same transaction that consumes
 the verifier. Reissue the remaining codes when resetting the recovery
 set or replacing the verifier key.
+
+### Shorter codes with salted hashes
+
+Install the `passwords` extra and use `HashedRecoveryCodes(Passwords())` to
+issue shorter codes. It defaults to 80 bits and uses Argon2id with a fresh
+salt. It supports at least 64 bits of random material. Keep the salted
+hash with an account-scoped record. Unlike the HMAC profile, the raw code
+does not identify the stored hash. Use `matches(code, stored_hash)` on
+the account's bounded set of candidates, and rate-limit attempts before
+running expensive password hashing. Consume the matching record atomically.
+
+The original 16-character HMAC codes are not accepted by default. To
+support previously issued codes during migration, explicitly configure
+`previous_entropy_bytes=(10,)` on the keyed codec and replace those codes.
+The option also accepts older configured lengths of at least 112 bits.
+Legacy 80-bit HMAC records are not the salted-hash profile.
 
 [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238.html)
 · [NIST guidance on account recovery](https://pages.nist.gov/800-63-4/sp800-63b.html#account-recovery)

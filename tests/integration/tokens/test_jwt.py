@@ -35,10 +35,13 @@ def _token(
     audience: str = _AUDIENCE,
     issuer: str = _ISSUER,
     lifetime: int = 60,
+    starts_in: int = 0,
 ) -> str:
-    expiry = datetime.now(timezone.utc) + timedelta(seconds=lifetime)
+    now = datetime.now(timezone.utc)
+    expiry = now + timedelta(seconds=lifetime)
+    start = now + timedelta(seconds=starts_in)
     return encode(
-        {"iss": issuer, "aud": audience, "sub": "account-42", "exp": expiry},
+        {"iss": issuer, "aud": audience, "sub": "account-42", "exp": expiry, "nbf": start},
         key,
         algorithm="RS256",
         headers={"kid": kid, "typ": token_type},
@@ -66,6 +69,21 @@ def test_fixed_key_enforces_audience_issuer_expiry_and_signed_type(
     no_expiration = encode({"iss": _ISSUER, "aud": _AUDIENCE}, signing_key, algorithm="RS256")
     with pytest.raises(MissingRequiredClaimError):
         verify(no_expiration)
+
+
+def test_fixed_key_rejects_an_untrusted_signer_and_a_future_token(
+    signing_key: rsa.RSAPrivateKey,
+) -> None:
+    public_key = signing_key.public_key()
+    verify = JwtVerifier(public_key, issuer=_ISSUER, audience=_AUDIENCE, algorithms=("RS256",))
+    other_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    signed_elsewhere = _token(other_key)
+    future = _token(signing_key, starts_in=30)
+
+    with pytest.raises(InvalidTokenError):
+        verify(signed_elsewhere)
+    with pytest.raises(InvalidTokenError):
+        verify(future)
 
 
 def _jwk(key: rsa.RSAPrivateKey, kid: str) -> dict[str, object]:
@@ -125,6 +143,8 @@ def test_jwks_reuses_cache_and_refreshes_for_key_rotation(signing_key: rsa.RSAPr
 
 
 def test_jwks_rejects_symmetric_and_mixed_algorithm_profiles() -> None:
+    with pytest.raises(ValueError, match="allowlist"):
+        JwtVerifier(bytes(32), issuer=_ISSUER, audience=_AUDIENCE, algorithms=("none",))
     with pytest.raises(ValueError, match="asymmetric"):
         JwtVerifier.from_jwks(
             "https://example.test/keys", issuer=_ISSUER, audience=_AUDIENCE, algorithms=("HS256",)

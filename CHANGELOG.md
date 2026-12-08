@@ -2,6 +2,11 @@
 
 ## 0.1.0.dev0
 
+- Document selected OWASP ASVS controls with installed-wheel tests for JWT
+  authentication and resource access through Papilio API.
+- Issue HMAC recovery codes with at least 112 bits by default, retain an
+  explicit migration path, and offer salted Argon2id for shorter codes.
+
 - Set up the typed package and installed-wheel verification for Python 3.11
   through 3.14.
 - Add Argon2id password hashing, upgrade checks, and opt-in bcrypt migration.

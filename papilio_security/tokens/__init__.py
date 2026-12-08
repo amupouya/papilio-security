@@ -2,9 +2,16 @@
 
 from ._tokens import IssuedToken, PresentedToken, Tokens
 from .keyed import KeyedIssuedToken, KeyedTokens, KeyedVerifier
-from .recovery import IssuedRecoveryCode, RecoveryCodes
+from .recovery import (
+    HashedRecoveryCodes,
+    IssuedHashedRecoveryCode,
+    IssuedRecoveryCode,
+    RecoveryCodes,
+)
 
 __all__ = [
+    "HashedRecoveryCodes",
+    "IssuedHashedRecoveryCode",
     "IssuedToken",
     "IssuedRecoveryCode",
     "KeyedIssuedToken",
