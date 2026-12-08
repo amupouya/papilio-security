@@ -26,6 +26,9 @@ def test_installed_wheel_exposes_a_typed_package() -> None:
         ("crypto.fernet", "cryptography", "fernet"),
         ("crypto.aead", "cryptography", "aead"),
         ("crypto.xchacha", "nacl", "xchacha"),
+        ("crypto.stream", "nacl", "secretstream"),
+        ("crypto.hpke", "cryptography", "hpke"),
+        ("crypto.ige", "cryptg", "ige"),
     ],
 )
 def test_optional_import_explains_how_to_install(module: str, dependency: str, extra: str) -> None:

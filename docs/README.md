@@ -18,6 +18,13 @@ separate token purposes, and native signing factories.
 
 ## Encryption
 
-- [Fernet encryption and key rotation](fernet.md)
-- [AES-GCM and ChaCha20-Poly1305 with authenticated context](aead.md)
-- [XChaCha20-Poly1305 with 24-byte random nonces](xchacha.md)
+Choose by the data format you need to read and write.
+
+| What you need | Guide | Install extra |
+| --- | --- | --- |
+| Store small secrets and read them across key rotation | [Fernet](fernet.md) | `fernet` |
+| Bind an encrypted record to its tenant or other external context | [AES-GCM, AES-GCM-SIV, and ChaCha20-Poly1305](aead.md) | `aead` |
+| Encrypt independent records with 24-byte random nonces | [XChaCha20-Poly1305](xchacha.md) | `xchacha` |
+| Process a large file in authenticated, ordered chunks | [Secretstream](stream.md) | `secretstream` |
+| Encrypt a message using only the recipient's public key | [HPKE](hpke.md) | `hpke` |
+| Read or write an existing raw AES-256-IGE format | [AES-256-IGE compatibility](ige.md) | `ige` |

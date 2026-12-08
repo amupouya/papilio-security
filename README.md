@@ -27,9 +27,10 @@ Optional adapters verify [Stripe](docs/stripe.md), [Slack](docs/slack.md),
 and [Discord](docs/discord.md) requests. Use [HMAC or Ed25519](docs/verify.md)
 for application-defined messages. The optional [Fernet adapter](docs/fernet.md)
 protects stored values with native-format key rotation. Use
-[AES-GCM or ChaCha20-Poly1305](docs/aead.md) to authenticate record context.
+[AES-GCM, AES-GCM-SIV, or ChaCha20-Poly1305](docs/aead.md) to authenticate record context.
 [XChaCha20-Poly1305](docs/xchacha.md) is available separately for callers
-who want 24-byte random nonces.
+who want 24-byte random nonces. The [encryption guide](docs/README.md#encryption)
+also covers streams and public-key encryption.
 
 ## Try passwords
 

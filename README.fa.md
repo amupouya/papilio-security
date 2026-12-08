@@ -29,9 +29,10 @@ Papilio Security کتابخانه‌ای مستقل در مجموعهٔ Papilio 
 [Discord](docs/discord.md) هم جدا نصب می‌شوند. برای پیام‌های برنامه از
 [HMAC یا Ed25519](docs/verify.md) استفاده کنید. افزونهٔ [Fernet](docs/fernet.md)
 برای رمزنگاری داده‌های ذخیره‌شده و چرخش کلید در دسترس است. از
-[AES-GCM یا ChaCha20-Poly1305](docs/aead.md) می‌توانید برای احراز اصالت
+[AES-GCM، AES-GCM-SIV یا ChaCha20-Poly1305](docs/aead.md) می‌توانید برای احراز اصالت
 زمینهٔ رکورد هم استفاده کنید.
 [XChaCha20-Poly1305](docs/xchacha.md) با nonce تصادفی ۲۴ بایتی، جداگانه نصب می‌شود.
+[راهنمای رمزنگاری](docs/README.md#encryption) رمزنگاری جریانی، کلید عمومی را هم پوشش می‌دهد.
 
 ## آزمایش رمز عبور
 

@@ -21,5 +21,11 @@
   separate nonce and ciphertext fields.
 - Add an independent XChaCha20-Poly1305 extra backed by libsodium through
   PyNaCl, with 24-byte random nonces by default.
+- Add native Secretstream encryption with ordered frames and authenticated
+  end-of-stream validation.
+- Add an optional HPKE Base-mode adapter for single-message public-key
+  encryption, with a default suite and support for native custom suites.
+- Add an optional Rust-backed AES-256-IGE adapter for existing protocols.
+  Reject misaligned data instead of silently padding it.
 - Add AES-GCM-SIV to the existing `aead` extra for resistance to accidental
   nonce reuse, with fresh random nonces by default.
