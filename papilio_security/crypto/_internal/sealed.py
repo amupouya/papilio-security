@@ -1,4 +1,4 @@
-"""Shared result for authenticated encryption."""
+"""Shared result type for authenticated encryption."""
 
 from dataclasses import dataclass
 

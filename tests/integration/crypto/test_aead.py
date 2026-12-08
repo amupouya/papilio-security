@@ -1,19 +1,28 @@
 from dataclasses import replace
 from itertools import count
+from typing import Literal
 
 import pytest
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM, AESGCMSIV, ChaCha20Poly1305
 
-from papilio_security.crypto.aead import AesGcmBox, ChaChaBox, InvalidTag, Sealed
+from papilio_security.crypto.aead import AesGcmBox, AesGcmSivBox, ChaChaBox, InvalidTag, Sealed
 
 _VALUE = b"example\x00\xff"
 _AAD = b"account-42"
 
 
-def test_aes_gcm_uses_random_nonces_and_matches_native_wire_fields() -> None:
-    key = AesGcmBox.generate_key(128)
-    box = AesGcmBox(key)
-    native = AESGCM(key)
+@pytest.mark.parametrize(
+    ("box_type", "native_type", "bits"),
+    [(AesGcmBox, AESGCM, 128), (AesGcmSivBox, AESGCMSIV, 192)],
+)
+def test_aes_uses_random_nonces_and_matches_native_wire_fields(
+    box_type: type[AesGcmBox] | type[AesGcmSivBox],
+    native_type: type[AESGCM] | type[AESGCMSIV],
+    bits: Literal[128, 192],
+) -> None:
+    key = box_type.generate_key(bits)
+    box = box_type(key)
+    native = native_type(key)
 
     first = box.encrypt(_VALUE, aad=_AAD)
     second = box.encrypt(_VALUE, aad=_AAD)
@@ -22,12 +31,33 @@ def test_aes_gcm_uses_random_nonces_and_matches_native_wire_fields() -> None:
     assert native.decrypt(first.nonce, first.ciphertext, _AAD) == _VALUE
 
     # A locally generated key avoids reusing this test nonce with the first box.
-    other_key = AESGCM.generate_key(128)
-    other_native = AESGCM(other_key)
+    other_key = native_type.generate_key(bits)
+    other_native = native_type(other_key)
     nonce = bytes(12)
     native_ciphertext = other_native.encrypt(nonce, _VALUE, _AAD)
     sealed = Sealed(nonce=nonce, ciphertext=native_ciphertext)
-    assert AesGcmBox(other_key).decrypt(sealed, aad=_AAD) == _VALUE
+    reader = box_type(other_key)
+    assert reader.decrypt(sealed, aad=_AAD) == _VALUE
+
+
+@pytest.mark.parametrize(
+    ("key_length", "result"),
+    [
+        (16, "296c7889fd99f41917f4462008299c5102745aaa3a0c469fad9e075a"),
+        (32, "163d6f9cc1b346cd453a2e4cc1a4a19ae800941ccdc57cc8413c277f"),
+    ],
+)
+def test_aes_gcm_siv_matches_rfc_8452_with_context(key_length: int, result: str) -> None:
+    # Appendix C.1 and C.2, 12-byte plaintext and one byte of AAD.
+    key = b"\x01" + bytes(key_length - 1)
+    nonce = b"\x03" + bytes(11)
+    value = b"\x02" + bytes(11)
+    ciphertext = bytes.fromhex(result)
+    expected = Sealed(nonce=nonce, ciphertext=ciphertext)
+    box = AesGcmSivBox(key, nonce_source=lambda: nonce)
+
+    assert box.encrypt(value, aad=b"\x01") == expected
+    assert box.decrypt(expected, aad=b"\x01") == value
 
 
 def test_chacha_uses_caller_nonces_and_matches_native_wire_fields() -> None:
@@ -52,11 +82,16 @@ def test_chacha_uses_caller_nonces_and_matches_native_wire_fields() -> None:
     assert next(sequence) == 3
 
 
-@pytest.mark.parametrize("kind", ["aes", "chacha"])
+@pytest.mark.parametrize("kind", ["aes", "aes-siv", "chacha"])
 def test_authentication_rejects_modified_metadata_ciphertext_and_keys(kind: str) -> None:
     if kind == "aes":
         box = AesGcmBox(AesGcmBox.generate_key())
         wrong_key = AesGcmBox(AesGcmBox.generate_key())
+    elif kind == "aes-siv":
+        key = AesGcmSivBox.generate_key()
+        other_key = AesGcmSivBox.generate_key()
+        box = AesGcmSivBox(key)
+        wrong_key = AesGcmSivBox(other_key)
     else:
         # Each box has a different test key, and the original box encrypts once.
         box = ChaChaBox(ChaChaBox.generate_key(), nonce_source=lambda: bytes(12))

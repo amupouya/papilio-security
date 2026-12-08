@@ -1,7 +1,7 @@
 # Authenticated encryption
 
-Use AES-GCM or ChaCha20-Poly1305 when encrypted data must also belong to a
-specific record, tenant, or field. Both authenticate optional associated data
+Use AES-GCM, AES-GCM-SIV, or ChaCha20-Poly1305 when encrypted data must also belong
+to a specific record, tenant, or field. All authenticate optional associated data
 (`aad`) without encrypting it.
 
 Install the extra from the development checkout.
@@ -32,6 +32,33 @@ except InvalidTag:
 `AesGcmBox(key, nonce_source=...)` to supply a unique nonce source instead.
 With random nonces, plan key usage and rotation across all workers sharing
 that key. The key generator defaults to 256 bits and accepts 128 or 192 bits.
+
+## AES-GCM-SIV
+
+Choose AES-GCM-SIV when accidental nonce reuse is a concern. It limits the
+damage compared with AES-GCM, but repeated nonces can still reveal repeated
+inputs. Continue to use fresh nonces.
+
+Save this as `example.py` and run `python example.py`. It prints `True`.
+
+```python
+from papilio_security.crypto.aead import AesGcmSivBox
+
+key = AesGcmSivBox.generate_key()
+box = AesGcmSivBox(key)
+sealed = box.encrypt(b"invoice", aad=b"billing")
+print(box.decrypt(sealed, aad=b"billing") == b"invoice")
+```
+
+By default the box generates a random 12-byte nonce per encryption. Supply
+`nonce_source` to use your own unique 12-byte values. Use 128- or 256-bit keys
+for [RFC 8452](https://www.rfc-editor.org/rfc/rfc8452.html) interoperability.
+The native backend also accepts 192-bit keys, which that RFC does not specify.
+
+AES-GCM-SIV and AES-GCM use the same `Sealed` fields but are not interchangeable
+on reads. Select the matching algorithm when reading persisted data. If the
+OpenSSL backend does not support AES-GCM-SIV, constructing the box raises
+`UnsupportedAlgorithm`.
 
 ## ChaCha20-Poly1305
 

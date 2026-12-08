@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from secrets import token_bytes
 
-from ._sealed import Sealed
+from ._internal.sealed import Sealed
 
 try:
     from nacl.bindings import crypto_aead_xchacha20poly1305_ietf_ABYTES as _TAG_SIZE

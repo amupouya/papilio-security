@@ -1,23 +1,23 @@
-"""Authenticated AES-GCM and ChaCha20-Poly1305 for application data."""
+"""Authenticated AES-GCM, AES-GCM-SIV and ChaCha20-Poly1305."""
 
 from collections.abc import Callable
 from secrets import token_bytes
 from typing import Literal
 
-from ._sealed import Sealed
+from ._internal.sealed import Sealed
 
 try:
     from cryptography.exceptions import InvalidTag
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM, AESGCMSIV, ChaCha20Poly1305
 except ModuleNotFoundError as error:
     if error.name != "cryptography":
         raise
     raise ModuleNotFoundError(
-        "Install 'papilio-security[aead]' to use AES-GCM or ChaCha20-Poly1305.",
+        "Install 'papilio-security[aead]' to use AES-GCM, AES-GCM-SIV or ChaCha20-Poly1305.",
         name=error.name,
     ) from error
 
-__all__ = ["AesGcmBox", "ChaChaBox", "InvalidTag", "Sealed"]
+__all__ = ["AesGcmBox", "AesGcmSivBox", "ChaChaBox", "InvalidTag", "Sealed"]
 
 _NONCE_LENGTH = 12
 
@@ -28,7 +28,7 @@ def _random_nonce() -> bytes:
 
 class _Box:
     def __init__(
-        self, cipher: AESGCM | ChaCha20Poly1305, nonce_source: Callable[[], bytes]
+        self, cipher: AESGCM | AESGCMSIV | ChaCha20Poly1305, nonce_source: Callable[[], bytes]
     ) -> None:
         self._cipher = cipher
         self._nonce_source = nonce_source
@@ -59,6 +59,19 @@ class AesGcmBox(_Box):
     def generate_key(bit_length: Literal[128, 192, 256] = 256) -> bytes:
         """Generate an AES-GCM key with the selected size."""
         return AESGCM.generate_key(bit_length)
+
+
+class AesGcmSivBox(_Box):
+    """Use AES-GCM-SIV with fresh random nonces or an application-owned source."""
+
+    def __init__(self, key: bytes, *, nonce_source: Callable[[], bytes] = _random_nonce) -> None:
+        cipher = AESGCMSIV(key)
+        super().__init__(cipher, nonce_source)
+
+    @staticmethod
+    def generate_key(bit_length: Literal[128, 192, 256] = 256) -> bytes:
+        """Generate an AES-GCM-SIV key with the selected size."""
+        return AESGCMSIV.generate_key(bit_length)
 
 
 class ChaChaBox(_Box):

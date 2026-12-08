@@ -21,3 +21,5 @@
   separate nonce and ciphertext fields.
 - Add an independent XChaCha20-Poly1305 extra backed by libsodium through
   PyNaCl, with 24-byte random nonces by default.
+- Add AES-GCM-SIV to the existing `aead` extra for resistance to accidental
+  nonce reuse, with fresh random nonces by default.
