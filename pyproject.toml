@@ -24,6 +24,9 @@ classifiers = [
 passwords = ["pwdlib[argon2]>=0.4.2,<0.5"]
 passwords-bcrypt = ["pwdlib[argon2,bcrypt]>=0.4.2,<0.5"]
 passwords-async = ["papilio-security[passwords]", "papilio-tools>=0.1,<1"]
+stripe = ["stripe>=17.1,<18"]
+slack = ["slack-sdk>=3.49,<4"]
+ed = ["cryptography>=51,<52"]
 
 [dependency-groups]
 build = ["build>=1.2,<2", "twine>=6,<8"]

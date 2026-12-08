@@ -8,3 +8,9 @@
   Add an async adapter for application-owned Papilio Tools worker pools.
 - Add purpose-bound opaque tokens and examples for single-use password resets
   and revocable API keys.
+- Add GitHub and symmetric Standard Webhooks verification with the standard
+  library. Use the latter with GitLab signing tokens and configure key overlap
+  and the timestamp window at startup.
+- Add a Stripe signing verifier backed by the official SDK as an optional extra.
+- Add Slack and Discord verification with a configurable timestamp window,
+  and standalone HMAC and Ed25519 verifiers for application-defined messages.

@@ -1,5 +1,9 @@
+from importlib import import_module
 from importlib.metadata import distribution
+from importlib.util import find_spec
 from pathlib import Path
+
+import pytest
 
 import papilio_security
 
@@ -10,3 +14,20 @@ def test_installed_wheel_exposes_a_typed_package() -> None:
     assert isinstance(expected, Path)
     assert Path(papilio_security.__file__).resolve().parent == expected.resolve()
     assert (expected / "py.typed").is_file()
+
+
+@pytest.mark.parametrize(
+    ("module", "dependency", "extra"),
+    [
+        ("signing.stripe", "stripe", "stripe"),
+        ("signing.slack", "slack_sdk", "slack"),
+        ("signing.ed", "cryptography", "ed"),
+        ("signing.discord", "cryptography", "ed"),
+    ],
+)
+def test_optional_import_explains_how_to_install(module: str, dependency: str, extra: str) -> None:
+    if find_spec(dependency) is not None:
+        pytest.skip(f"test the base install without {dependency}")
+
+    with pytest.raises(ModuleNotFoundError, match=rf"papilio-security\[{extra}\]"):
+        import_module(f"papilio_security.{module}")
