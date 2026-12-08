@@ -17,3 +17,5 @@
 - Add an optional Dishka provider for an application-scoped password pool
   and composition examples for tokens and signing.
 - Add optional Fernet encryption and key rotation without changing the native token format.
+- Add optional native AES-GCM and ChaCha20-Poly1305 with associated data and
+  separate nonce and ciphertext fields.

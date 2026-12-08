@@ -24,6 +24,7 @@ def test_installed_wheel_exposes_a_typed_package() -> None:
         ("signing.ed", "cryptography", "ed"),
         ("signing.discord", "cryptography", "ed"),
         ("crypto.fernet", "cryptography", "fernet"),
+        ("crypto.aead", "cryptography", "aead"),
     ],
 )
 def test_optional_import_explains_how_to_install(module: str, dependency: str, extra: str) -> None:
