@@ -47,9 +47,63 @@ both the account ID and previous hash in the update's condition. This lets a
 concurrent password change take precedence over a rehash. Passwords that
 exceed bcrypt's supported input length need the application's recovery flow.
 
-Use a configured `pwdlib.hashers.argon2.Argon2Hasher` as the `argon2=` argument
-when your deployment needs a different Argon2id work factor. Measure memory
-and verification time on your deployment hardware before choosing settings.
+## Tune Argon2id
+
+Pass a native `Argon2Hasher` when you need different work factors.
+
+```python
+from pwdlib.hashers.argon2 import Argon2Hasher
+
+from papilio_security.pwd import Passwords
+
+argon2 = Argon2Hasher(memory_cost=65_536, time_cost=3, parallelism=4)
+passwords = Passwords(argon2=argon2)
+```
+
+`memory_cost` is measured in KiB, `time_cost` controls the number of passes,
+and `parallelism` selects the number of lanes. These values match the native
+defaults. Measure the impact under concurrent logins before changing them.
+Successful verification returns a replacement when the native hasher
+detects that an existing Argon2 record uses a different profile.
+
+## Migrate stored scrypt and PBKDF2 hashes
+
+Enable the adapter that matches the stored records. Django and Werkzeug use
+different encodings even when they use the same underlying algorithm.
+
+| Stored record | Extra | Public import |
+| --- | --- | --- |
+| Werkzeug `scrypt:…$` or `pbkdf2:…$` | `passwords-werkzeug` | `papilio_security.pwd.werkzeug.WerkzeugLegacy` |
+| Django `scrypt$`, `pbkdf2_sha256$`, or `pbkdf2_sha1$` | `passwords-django` | `papilio_security.pwd.django.DjangoLegacy` |
+
+This example enables both. Install only the extra you use if your database
+has records from one framework.
+
+```bash
+python -m pip install 'papilio-security[passwords-werkzeug,passwords-django]'
+```
+
+Save this as `migrate.py` and run `python migrate.py`.
+
+```python
+from werkzeug.security import generate_password_hash
+
+from papilio_security.pwd import Passwords
+from papilio_security.pwd.django import DjangoLegacy
+from papilio_security.pwd.werkzeug import WerkzeugLegacy
+
+password = "a local demo password"
+stored_hash = generate_password_hash(password)
+passwords = Passwords(legacy_hashers=(WerkzeugLegacy(), DjangoLegacy()))
+valid, replacement = passwords.verify_and_update(password, stored_hash)
+print(valid, replacement is not None and replacement.startswith("$argon2id$"))
+```
+
+It prints `True True`. The app decides when to store the replacement.
+Django settings and an ORM are not required. You can also pass your own
+`pwdlib.hashers.HasherProtocol` implementations. If two readers recognize a
+record, the first reader wins. The configured Argon2 hasher always comes
+first and writes every new or replacement hash.
 
 ## Use from an asyncio app
 

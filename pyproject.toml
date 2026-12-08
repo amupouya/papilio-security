@@ -23,6 +23,8 @@ classifiers = [
 [project.optional-dependencies]
 passwords = ["pwdlib[argon2]>=0.4.2,<0.5"]
 passwords-bcrypt = ["pwdlib[argon2,bcrypt]>=0.4.2,<0.5"]
+passwords-django = ["papilio-security[passwords]", "Django>=5.2.20,<7"]
+passwords-werkzeug = ["papilio-security[passwords]", "Werkzeug>=3.1.9,<4"]
 passwords-async = ["papilio-security[passwords]", "papilio-tools>=0.1,<1"]
 passwords-dishka = ["papilio-security[passwords-async]", "dishka>=1.10.1,<2"]
 stripe = ["stripe>=17.1,<18"]
@@ -52,6 +54,7 @@ dev = [
     { include-group = "test" },
     { include-group = "asvs-test" },
     "botocore-stubs>=1.43,<2",
+    "django-stubs>=5.2.9,<7",
     "pyright>=1.1.390,<2",
     "ruff>=0.15,<1",
     "types-hvac>=2.4,<3",

@@ -27,7 +27,7 @@ jobs:
       - name: Check style and types
         run: |
           python -m pip install --upgrade 'pip>=25.1'
-          python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,kms-aws,kms-vault,siv,wrap,jwt,totp]'
+          python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,passwords-django,passwords-werkzeug,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,kms-aws,kms-vault,siv,wrap,jwt,totp]'
           python -m ruff check .
           python -m ruff format --check .
           python -m pyright --pythonpath "$(command -v python)"
@@ -103,7 +103,20 @@ jobs:
           wheels=(dist/*.whl)
           python -m pip install "${wheels[0]}[passwords-bcrypt,passwords-async]"
           python -m pip check
-          python -I -m pytest "$GITHUB_WORKSPACE/tests/integration/pwd"
+          python -I -m pytest "$GITHUB_WORKSPACE/tests/integration/pwd" \
+            --ignore="$GITHUB_WORKSPACE/tests/integration/pwd/test_django.py" \
+            --ignore="$GITHUB_WORKSPACE/tests/integration/pwd/test_werkzeug.py"
+      - name: Test each legacy format in its own environment
+        working-directory: ${{ runner.temp }}
+        run: |
+          wheels=("$RUNNER_TEMP"/dist/*.whl)
+          for adapter in django werkzeug; do
+            python -m venv "$RUNNER_TEMP/passwords-$adapter"
+            runtime="$RUNNER_TEMP/passwords-$adapter/bin/python"
+            "$runtime" -m pip install pytest "${wheels[0]}[passwords-$adapter]"
+            "$runtime" -m pip check
+            "$runtime" -I -m pytest "$GITHUB_WORKSPACE/tests/integration/pwd/test_$adapter.py"
+          done
       - name: Test Cryptography-backed adapters outside the checkout
         working-directory: ${{ runner.temp }}
         run: |

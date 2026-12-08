@@ -1,6 +1,9 @@
+from collections.abc import Sequence
+
 try:
     from pwdlib import PasswordHash
     from pwdlib.exceptions import HasherNotAvailable, HashVerificationError, UnknownHashError
+    from pwdlib.hashers import HasherProtocol
     from pwdlib.hashers.argon2 import Argon2Hasher
 except ModuleNotFoundError as error:
     if error.name != "pwdlib":
@@ -13,15 +16,17 @@ class PasswordVerificationError(ValueError):
 
 
 class Passwords:
-    """Hash with Argon2id by default and optionally verify legacy bcrypt."""
+    """Write Argon2id hashes by default and verify explicitly enabled legacy formats."""
 
     def __init__(
         self,
         *,
         argon2: Argon2Hasher | None = None,
         legacy_bcrypt: bool = False,
+        legacy_hashers: Sequence[HasherProtocol] = (),
     ) -> None:
         primary = argon2 if argon2 is not None else Argon2Hasher()
+        readers = (primary, *legacy_hashers)
         if legacy_bcrypt:
             try:
                 from pwdlib.hashers.bcrypt import BcryptHasher
@@ -30,9 +35,8 @@ class Passwords:
                     "Install 'papilio-security[passwords-bcrypt]' to verify bcrypt hashes."
                 ) from error
 
-            self._backend = PasswordHash((primary, BcryptHasher()))
-        else:
-            self._backend = PasswordHash((primary,))
+            readers = (*readers, BcryptHasher())
+        self._backend = PasswordHash(readers)
 
     def hash(self, password: str | bytes) -> str:
         """Hash a password with a fresh salt."""

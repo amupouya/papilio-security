@@ -11,6 +11,8 @@
   through 3.14.
 - Add Argon2id password hashing, upgrade checks, and opt-in bcrypt migration.
   Add an async adapter for application-owned Papilio Tools worker pools.
+- Read Django and Werkzeug scrypt and PBKDF2 hashes with independent extras,
+  or pass native pwdlib readers. Successful logins can upgrade to Argon2id.
 - Add purpose-bound opaque tokens and examples for single-use password resets
   and revocable API keys.
 - Add GitHub and symmetric Standard Webhooks verification with the standard
