@@ -29,3 +29,7 @@
   Reject misaligned data instead of silently padding it.
 - Add AES-GCM-SIV to the existing `aead` extra for resistance to accidental
   nonce reuse, with fresh random nonces by default.
+- Add an optional compact JWE adapter with AES key wrapping and authenticated
+  encryption using Authlib's JOSE RFC implementation.
+- Add standalone AES-KW and AES-KWP for wrapping raw key material.
+- Add native RFC 5297 AES-SIV with ordered authenticated context.

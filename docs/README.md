@@ -25,6 +25,9 @@ Choose by the data format you need to read and write.
 | Store small secrets and read them across key rotation | [Fernet](fernet.md) | `fernet` |
 | Bind an encrypted record to its tenant or other external context | [AES-GCM, AES-GCM-SIV, and ChaCha20-Poly1305](aead.md) | `aead` |
 | Encrypt independent records with 24-byte random nonces | [XChaCha20-Poly1305](xchacha.md) | `xchacha` |
+| Read or write RFC 5297 ciphertext with ordered authenticated context | [AES-SIV](siv.md) | `siv` |
 | Process a large file in authenticated, ordered chunks | [Secretstream](stream.md) | `secretstream` |
 | Encrypt a message using only the recipient's public key | [HPKE](hpke.md) | `hpke` |
+| Exchange a standard encrypted string with another service | [Compact JWE](jwe.md) | `jwe` |
+| Protect raw key material without a JWE or KMS service | [AES key wrapping](wrap.md) | `wrap` |
 | Read or write an existing raw AES-256-IGE format | [AES-256-IGE compatibility](ige.md) | `ige` |

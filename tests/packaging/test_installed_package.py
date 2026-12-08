@@ -29,6 +29,9 @@ def test_installed_wheel_exposes_a_typed_package() -> None:
         ("crypto.stream", "nacl", "secretstream"),
         ("crypto.hpke", "cryptography", "hpke"),
         ("crypto.ige", "cryptg", "ige"),
+        ("crypto.jwe", "joserfc", "jwe"),
+        ("crypto.siv", "cryptography", "siv"),
+        ("crypto.wrap", "cryptography", "wrap"),
     ],
 )
 def test_optional_import_explains_how_to_install(module: str, dependency: str, extra: str) -> None:

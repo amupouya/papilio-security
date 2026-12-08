@@ -7,7 +7,7 @@ Use Python 3.11 through 3.14 and run the commands from the repository root.
 ```bash
 python -m venv .venv
 .venv/bin/python -m pip install --upgrade 'pip>=25.1'
-.venv/bin/python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige]'
+.venv/bin/python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,siv,wrap]'
 ```
 
 ## Verify a change
