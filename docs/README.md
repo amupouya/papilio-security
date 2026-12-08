@@ -6,6 +6,7 @@ Use the [opaque tokens guide](tokens.md) for reset links and API keys.
 See [token lifecycles](token-flows.md) for invitations, email verification,
 and refresh rotation with application-owned storage.
 Use [JWT and JWKS](jwt.md) to verify signed claims from a trusted issuer.
+Use [authenticator and recovery codes](mfa.md) for TOTP and single-use recovery.
 
 ## Signature verification
 

@@ -42,3 +42,5 @@
 - Issue optional HMAC-backed opaque tokens with caller-owned key rotation
   while preserving existing version-one tokens.
 - Document invitations, email verification, and refresh rotation and replay.
+- Add optional TOTP enrollment and counter matching, plus standalone
+  recovery codes with keyed verifiers.

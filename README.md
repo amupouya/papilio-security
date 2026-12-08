@@ -21,7 +21,9 @@ Papilio Security is a standalone Python library in the Papilio ecosystem.
 The passwords extra hashes new credentials with Argon2id and returns a
 replacement for an older supported hash after a successful sign-in.
 The base package issues [opaque tokens](docs/tokens.md) for one-time links
-and revocable API keys. It also verifies signatures for
+and revocable API keys. It also provides [recovery codes](docs/mfa.md).
+Optional extras verify [JWTs and rotating JWKS](docs/jwt.md) and support
+[TOTP authenticators](docs/mfa.md#set-up-totp). The base package verifies signatures for
 [GitHub](docs/signing.md) and [Standard Webhooks including GitLab](docs/std.md).
 Optional adapters verify [Stripe](docs/stripe.md), [Slack](docs/slack.md),
 and [Discord](docs/discord.md) requests. Use [HMAC or Ed25519](docs/verify.md)

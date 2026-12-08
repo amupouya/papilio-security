@@ -27,7 +27,7 @@ jobs:
       - name: Check style and types
         run: |
           python -m pip install --upgrade 'pip>=25.1'
-          python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,kms-aws,kms-vault,siv,wrap,jwt]'
+          python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,kms-aws,kms-vault,siv,wrap,jwt,totp]'
           python -m ruff check .
           python -m ruff format --check .
           python -m pyright --pythonpath "$(command -v python)"
@@ -73,14 +73,15 @@ jobs:
             "$GITHUB_WORKSPACE/tests/packaging" \
             "$GITHUB_WORKSPACE/tests/unit/signing" "$GITHUB_WORKSPACE/tests/unit/tokens" \
             "$GITHUB_WORKSPACE/tests/integration/tokens/test_lifecycle.py"
-      - name: Test JWT and JWKS outside the checkout
+      - name: Test JWT, JWKS, and TOTP outside the checkout
         working-directory: ${{ runner.temp }}
         run: |
           wheels=(dist/*.whl)
-          python -m pip install "${wheels[0]}[jwt]"
+          python -m pip install "${wheels[0]}[jwt,totp]"
           python -m pip check
           python -I -m pytest \
-            "$GITHUB_WORKSPACE/tests/integration/tokens/test_jwt.py"
+            "$GITHUB_WORKSPACE/tests/integration/tokens/test_jwt.py" \
+            "$GITHUB_WORKSPACE/tests/integration/tokens/test_totp.py"
       - name: Test XChaCha20-Poly1305 and Secretstream outside the checkout
         working-directory: ${{ runner.temp }}
         run: |

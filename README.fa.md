@@ -23,7 +23,10 @@ Papilio Security کتابخانه‌ای مستقل در مجموعهٔ Papilio 
 برای هش‌های جدید از Argon2id استفاده می‌کند و بعد از ورود موفق، در صورت
 نیاز هش جایگزین را به برنامه برمی‌گرداند. بستهٔ پایه
 [توکن‌های تصادفی](docs/tokens.md) برای لینک‌های یک‌بارمصرف و کلیدهای API
-قابل لغو فراهم می‌کند. بستهٔ پایه امضای وب‌هوک‌های [GitHub](docs/signing.md)
+قابل لغو و [کدهای بازیابی](docs/mfa.md) را فراهم می‌کند.
+افزونه‌ها برای اعتبارسنجی [JWT و کلیدهای چرخشی JWKS](docs/jwt.md)
+و پشتیبانی از [برنامه‌های TOTP](docs/mfa.md#set-up-totp) جداگانه نصب می‌شوند.
+بستهٔ پایه امضای وب‌هوک‌های [GitHub](docs/signing.md)
 و [Standard Webhooks از جمله GitLab](docs/std.md) را هم بررسی می‌کند.
 افزونه‌های [Stripe](docs/stripe.md)، [Slack](docs/slack.md) و
 [Discord](docs/discord.md) هم جدا نصب می‌شوند. برای پیام‌های برنامه از
