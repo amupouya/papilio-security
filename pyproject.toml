@@ -28,6 +28,7 @@ passwords-dishka = ["papilio-security[passwords-async]", "dishka>=1.10.1,<2"]
 stripe = ["stripe>=17.1,<18"]
 slack = ["slack-sdk>=3.49,<4"]
 ed = ["cryptography>=51,<52"]
+fernet = ["cryptography>=51,<52"]
 
 [dependency-groups]
 build = ["build>=1.2,<2", "twine>=6,<8"]

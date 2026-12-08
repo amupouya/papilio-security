@@ -16,3 +16,4 @@
   and standalone HMAC and Ed25519 verifiers for application-defined messages.
 - Add an optional Dishka provider for an application-scoped password pool
   and composition examples for tokens and signing.
+- Add optional Fernet encryption and key rotation without changing the native token format.

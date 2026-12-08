@@ -15,3 +15,7 @@ build the distributions.
 
 Use the [Dishka guide](dishka.md) for the application-scoped password pool,
 separate token purposes, and native signing factories.
+
+## Encryption
+
+- [Fernet encryption and key rotation](fernet.md)
