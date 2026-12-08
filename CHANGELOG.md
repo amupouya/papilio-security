@@ -37,3 +37,5 @@
 - Add native RFC 5297 AES-SIV with ordered authenticated context.
 - Add optional Vault Transit encryption, decryption, and rewrapping with
   the native ciphertext format and a caller-supplied hvac client.
+- Issue optional HMAC-backed opaque tokens with caller-owned key rotation
+  while preserving existing version-one tokens.

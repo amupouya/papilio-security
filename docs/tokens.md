@@ -162,3 +162,35 @@ links out of logs.
 
 The codec makes no network or database calls. Async callers can use it
 directly and await only their own store and delivery service.
+
+## Keep the verifier key separate
+
+Use `KeyedTokens` when you can keep a verifier key outside the token
+database. Its HMAC binds the entire token, the purpose, and the key ID.
+Persist the public ID and `verifier.key_id` and `verifier.digest`, not the
+raw token or the HMAC key. The base install is still enough.
+
+Save this as `keyed.py` and run `python keyed.py`. It prints `True`.
+
+```python
+from papilio_security.tokens import KeyedTokens, KeyedVerifier
+
+key = KeyedTokens.generate_key()
+tokens = KeyedTokens(key, purpose="api-key", key_id="active")
+issued = tokens.issue()
+saved = KeyedVerifier(issued.verifier.key_id, issued.verifier.digest)
+presented = tokens.parse(issued.token)
+assert presented is not None
+print(tokens.matches(presented, saved))
+```
+
+During rotation, create a codec with the new active key and keep trusted
+older keys in `previous_keys={"old-key-id": old_key}`. New tokens always
+use the active key. A persisted verifier is checked only with its own
+key ID. Removing a previous key invalidates its remaining tokens. The
+stored digest alone cannot be migrated to a new key.
+
+`Tokens` reads `pt1`. `KeyedTokens` reads `pt2`. For an incremental
+migration keep both codecs available for existing records, select the
+matching version, and issue new credentials with the keyed codec. Do not
+retry failed verification with the other codec.
