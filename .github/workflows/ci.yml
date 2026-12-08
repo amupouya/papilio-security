@@ -69,7 +69,10 @@ jobs:
           python -m pip install --no-index "${wheels[0]}"
           python -m pip install --group "$GITHUB_WORKSPACE/pyproject.toml:test"
           python -m pip check
-          python -I -m pytest "$GITHUB_WORKSPACE/tests/packaging"
+          python -I -m pytest \
+            "$GITHUB_WORKSPACE/tests/packaging" \
+            "$GITHUB_WORKSPACE/tests/unit/tokens" \
+            "$GITHUB_WORKSPACE/tests/integration/tokens"
       - name: Test password capabilities outside the checkout
         working-directory: ${{ runner.temp }}
         run: |
