@@ -27,7 +27,7 @@ jobs:
       - name: Check style and types
         run: |
           python -m pip install --upgrade 'pip>=25.1'
-          python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,siv,wrap]'
+          python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,kms-aws,kms-vault,siv,wrap]'
           python -m ruff check .
           python -m ruff format --check .
           python -m pyright --pythonpath "$(command -v python)"
@@ -122,6 +122,13 @@ jobs:
           python -m pip install "${wheels[0]}[ige]"
           python -m pip check
           python -I -m pytest "$GITHUB_WORKSPACE/tests/integration/crypto/test_ige.py"
+      - name: Test AWS KMS adapter outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          wheels=(dist/*.whl)
+          python -m pip install "${wheels[0]}[kms-aws]"
+          python -m pip check
+          python -I -m pytest "$GITHUB_WORKSPACE/tests/integration/crypto/test_kms_aws.py"
       - name: Test Dishka outside the checkout
         working-directory: ${{ runner.temp }}
         run: |
@@ -129,3 +136,16 @@ jobs:
           python -m pip install "${wheels[0]}[passwords-dishka]"
           python -m pip check
           python -I -m pytest "$GITHUB_WORKSPACE/tests/integration/dishka"
+      - name: Test Vault Transit against an isolated server
+        if: matrix.python-version == '3.13'
+        working-directory: ${{ runner.temp }}
+        run: |
+          wheels=(dist/*.whl)
+          python -m pip install "${wheels[0]}[kms-vault]"
+          python -m pip check
+          vault_image='hashicorp/vault:1.21.0@sha256:62dd55c9ccbdc0af0a9269e87481a64650258907434d5ddb5e795e2eb2ac5780'
+          vault_binary="$RUNNER_TEMP/papilio-test-vault"
+          docker run --rm --entrypoint /bin/sh "$vault_image" -c 'cat "$(command -v vault)"' > "$vault_binary"
+          chmod u+x "$vault_binary"
+          PAPILIO_TEST_VAULT_BINARY="$vault_binary" \
+            python -I -m pytest "$GITHUB_WORKSPACE/tests/integration/crypto/test_vault.py"

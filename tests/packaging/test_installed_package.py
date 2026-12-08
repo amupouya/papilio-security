@@ -30,8 +30,10 @@ def test_installed_wheel_exposes_a_typed_package() -> None:
         ("crypto.hpke", "cryptography", "hpke"),
         ("crypto.ige", "cryptg", "ige"),
         ("crypto.jwe", "joserfc", "jwe"),
+        ("crypto.kms", "aws_encryption_sdk", "kms-aws"),
         ("crypto.siv", "cryptography", "siv"),
         ("crypto.wrap", "cryptography", "wrap"),
+        ("crypto.vault", "hvac", "kms-vault"),
     ],
 )
 def test_optional_import_explains_how_to_install(module: str, dependency: str, extra: str) -> None:

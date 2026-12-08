@@ -31,5 +31,9 @@
   nonce reuse, with fresh random nonces by default.
 - Add an optional compact JWE adapter with AES key wrapping and authenticated
   encryption using Authlib's JOSE RFC implementation.
+- Add optional AWS KMS envelope encryption in the native AWS Encryption SDK
+  format, with checked encryption context and read-only previous keys.
 - Add standalone AES-KW and AES-KWP for wrapping raw key material.
 - Add native RFC 5297 AES-SIV with ordered authenticated context.
+- Add optional Vault Transit encryption, decryption, and rewrapping with
+  the native ciphertext format and a caller-supplied hvac client.

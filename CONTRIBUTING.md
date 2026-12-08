@@ -7,7 +7,7 @@ Use Python 3.11 through 3.14 and run the commands from the repository root.
 ```bash
 python -m venv .venv
 .venv/bin/python -m pip install --upgrade 'pip>=25.1'
-.venv/bin/python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,siv,wrap]'
+.venv/bin/python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha,secretstream,hpke,ige,jwe,kms-aws,kms-vault,siv,wrap]'
 ```
 
 ## Verify a change
@@ -25,3 +25,7 @@ CI installs the wheel in a fresh environment outside the checkout on all
 supported Python versions. Add tests for observable decisions such as
 verification outcomes, compatibility with existing data, tamper rejection,
 and key rotation when those features ship. Use disposable test data and keys.
+
+To run the real Vault Transit tests, set `PAPILIO_TEST_VAULT_BINARY` to an
+absolute path to a Vault executable. The fixture starts and stops its own
+loopback-only dev server and uses temporary keys.

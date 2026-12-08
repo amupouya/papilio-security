@@ -30,7 +30,8 @@ protects stored values with native-format key rotation. Use
 [AES-GCM, AES-GCM-SIV, or ChaCha20-Poly1305](docs/aead.md) to authenticate record context.
 [XChaCha20-Poly1305](docs/xchacha.md) is available separately for callers
 who want 24-byte random nonces. The [encryption guide](docs/README.md#encryption)
-also covers streams, public-key encryption, and compact JWE.
+also covers streams, public-key encryption, compact JWE, and managed keys
+with AWS KMS and Vault Transit.
 
 ## Try passwords
 

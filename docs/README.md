@@ -30,4 +30,6 @@ Choose by the data format you need to read and write.
 | Encrypt a message using only the recipient's public key | [HPKE](hpke.md) | `hpke` |
 | Exchange a standard encrypted string with another service | [Compact JWE](jwe.md) | `jwe` |
 | Protect raw key material without a JWE or KMS service | [AES key wrapping](wrap.md) | `wrap` |
+| Keep the wrapping key in AWS KMS and encrypt data locally | [AWS KMS](kms-aws.md) | `kms-aws` |
+| Encrypt and rewrap data with a key managed by Vault | [Vault Transit](vault.md) | `kms-vault` |
 | Read or write an existing raw AES-256-IGE format | [AES-256-IGE compatibility](ige.md) | `ige` |

@@ -35,6 +35,8 @@ secretstream = ["PyNaCl>=1.6.2,<2"]
 hpke = ["cryptography>=51,<52"]
 ige = ["cryptg>=0.6.1,<0.7"]
 jwe = ["joserfc>=1.8,<2"]
+kms-aws = ["aws-encryption-sdk>=4.0.7,<5"]
+kms-vault = ["hvac>=2.4,<3"]
 siv = ["cryptography>=51,<52"]
 wrap = ["cryptography>=51,<52"]
 
@@ -44,8 +46,10 @@ test = ["pytest>=9,<10"]
 dev = [
     { include-group = "build" },
     { include-group = "test" },
+    "botocore-stubs>=1.43,<2",
     "pyright>=1.1.390,<2",
     "ruff>=0.15,<1",
+    "types-hvac>=2.4,<3",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -63,6 +67,7 @@ only-include = [
     "papilio_security",
     "pyproject.toml",
     "tests",
+    "typings",
 ]
 
 [tool.pytest.ini_options]

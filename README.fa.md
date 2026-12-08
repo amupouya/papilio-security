@@ -32,7 +32,7 @@ Papilio Security کتابخانه‌ای مستقل در مجموعهٔ Papilio 
 [AES-GCM، AES-GCM-SIV یا ChaCha20-Poly1305](docs/aead.md) می‌توانید برای احراز اصالت
 زمینهٔ رکورد هم استفاده کنید.
 [XChaCha20-Poly1305](docs/xchacha.md) با nonce تصادفی ۲۴ بایتی، جداگانه نصب می‌شود.
-[راهنمای رمزنگاری](docs/README.md#encryption) رمزنگاری جریانی، کلید عمومی، JWE فشرده را هم پوشش می‌دهد.
+[راهنمای رمزنگاری](docs/README.md#encryption) رمزنگاری جریانی، کلید عمومی، JWE فشرده و کلیدهای مدیریت‌شده با AWS KMS و Vault Transit را هم پوشش می‌دهد.
 
 ## آزمایش رمز عبور
 
