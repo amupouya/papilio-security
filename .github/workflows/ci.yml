@@ -27,7 +27,7 @@ jobs:
       - name: Check style and types
         run: |
           python -m pip install --upgrade 'pip>=25.1'
-          python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead]'
+          python -m pip install --group dev '.[passwords-bcrypt,passwords-dishka,stripe,slack,ed,fernet,aead,xchacha]'
           python -m ruff check .
           python -m ruff format --check .
           python -m pyright --pythonpath "$(command -v python)"
@@ -73,6 +73,13 @@ jobs:
             "$GITHUB_WORKSPACE/tests/packaging" \
             "$GITHUB_WORKSPACE/tests/unit/signing" "$GITHUB_WORKSPACE/tests/unit/tokens" \
             "$GITHUB_WORKSPACE/tests/integration/tokens"
+      - name: Test XChaCha20-Poly1305 outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          wheels=(dist/*.whl)
+          python -m pip install "${wheels[0]}[xchacha]"
+          python -m pip check
+          python -I -m pytest "$GITHUB_WORKSPACE/tests/integration/crypto/test_xchacha.py"
       - name: Test password capabilities outside the checkout
         working-directory: ${{ runner.temp }}
         run: |

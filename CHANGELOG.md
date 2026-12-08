@@ -19,3 +19,5 @@
 - Add optional Fernet encryption and key rotation without changing the native token format.
 - Add optional native AES-GCM and ChaCha20-Poly1305 with associated data and
   separate nonce and ciphertext fields.
+- Add an independent XChaCha20-Poly1305 extra backed by libsodium through
+  PyNaCl, with 24-byte random nonces by default.

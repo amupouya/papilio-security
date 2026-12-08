@@ -20,6 +20,16 @@
 Papilio Security is a standalone Python library in the Papilio ecosystem.
 The passwords extra hashes new credentials with Argon2id and returns a
 replacement for an older supported hash after a successful sign-in.
+The base package issues [opaque tokens](docs/tokens.md) for one-time links
+and revocable API keys. It also verifies signatures for
+[GitHub](docs/signing.md) and [Standard Webhooks including GitLab](docs/std.md).
+Optional adapters verify [Stripe](docs/stripe.md), [Slack](docs/slack.md),
+and [Discord](docs/discord.md) requests. Use [HMAC or Ed25519](docs/verify.md)
+for application-defined messages. The optional [Fernet adapter](docs/fernet.md)
+protects stored values with native-format key rotation. Use
+[AES-GCM or ChaCha20-Poly1305](docs/aead.md) to authenticate record context.
+[XChaCha20-Poly1305](docs/xchacha.md) is available separately for callers
+who want 24-byte random nonces.
 
 ## Try passwords
 

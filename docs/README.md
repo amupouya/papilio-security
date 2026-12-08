@@ -20,3 +20,4 @@ separate token purposes, and native signing factories.
 
 - [Fernet encryption and key rotation](fernet.md)
 - [AES-GCM and ChaCha20-Poly1305 with authenticated context](aead.md)
+- [XChaCha20-Poly1305 with 24-byte random nonces](xchacha.md)
