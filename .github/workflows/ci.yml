@@ -76,4 +76,4 @@ jobs:
           wheels=(dist/*.whl)
           python -m pip install "${wheels[0]}[passwords-bcrypt,passwords-async]"
           python -m pip check
-          python -I -m pytest "$GITHUB_WORKSPACE/tests/integration"
+          python -I -m pytest "$GITHUB_WORKSPACE/tests/integration/pwd"

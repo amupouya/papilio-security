@@ -2,7 +2,7 @@ import pytest
 from argon2 import PasswordHasher
 from pwdlib.hashers.argon2 import Argon2Hasher
 
-from papilio_security.passwords import Passwords, PasswordVerificationError
+from papilio_security.pwd import Passwords, PasswordVerificationError
 
 
 def test_new_hashes_are_salted_and_interoperate_with_argon2() -> None:

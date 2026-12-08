@@ -34,7 +34,7 @@ python -m pip install '.[passwords]'
 نمونه را با نام `example.py` ذخیره و با `python example.py` اجرا کنید.
 
 ```python
-from papilio_security.passwords import Passwords
+from papilio_security.pwd import Passwords
 
 passwords = Passwords()
 password = "a local demo password"

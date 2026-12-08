@@ -1,7 +1,7 @@
 import pytest
 from pwdlib.hashers.bcrypt import BcryptHasher
 
-from papilio_security.passwords import Passwords, PasswordVerificationError
+from papilio_security.pwd import Passwords, PasswordVerificationError
 
 
 def test_bcrypt_migration_requires_opt_in_and_upgrades_only_a_valid_login() -> None:

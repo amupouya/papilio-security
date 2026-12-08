@@ -2,7 +2,7 @@ from asyncio import run
 
 from papilio_tools.asyncio import thread
 
-from papilio_security.passwords.asyncio import AsyncPasswords
+from papilio_security.pwd.asyncio import AsyncPasswords
 
 
 def test_async_passwords_uses_an_application_pool() -> None:

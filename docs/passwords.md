@@ -15,7 +15,7 @@ python -m pip install '.[passwords]'
 Save this as `example.py` and run `python example.py`.
 
 ```python
-from papilio_security.passwords import Passwords
+from papilio_security.pwd import Passwords
 
 passwords = Passwords()
 password = "a local demo password"
@@ -66,7 +66,7 @@ process. Choose it based on the process memory and CPU budget.
 ```python
 from asyncio import run
 
-from papilio_security.passwords.asyncio import AsyncPasswords
+from papilio_security.pwd.asyncio import AsyncPasswords
 from papilio_tools.asyncio import thread
 
 
@@ -96,7 +96,7 @@ provider. The factory can apply the application's own password settings, and
 ```python
 from dishka import Provider, Scope
 
-from papilio_security.passwords import Passwords
+from papilio_security.pwd import Passwords
 
 
 def make_passwords() -> Passwords:
@@ -117,7 +117,7 @@ from collections.abc import AsyncIterator
 from dishka import Provider, Scope, provide
 from papilio_tools.asyncio import thread
 
-from papilio_security.passwords.asyncio import AsyncPasswords
+from papilio_security.pwd.asyncio import AsyncPasswords
 
 
 class AccountsProvider(Provider):

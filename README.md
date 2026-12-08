@@ -32,7 +32,7 @@ python -m pip install '.[passwords]'
 Save this as `example.py` and run `python example.py`.
 
 ```python
-from papilio_security.passwords import Passwords
+from papilio_security.pwd import Passwords
 
 passwords = Passwords()
 password = "a local demo password"
