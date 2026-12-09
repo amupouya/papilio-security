@@ -61,18 +61,6 @@ print(passwords.verify_and_update(password, stored_hash))
 The example prints `(True, None)`. Follow the [passwords guide](https://github.com/amupouya/papilio-security/blob/main/docs/passwords.md)
 to enable bcrypt migration or use bounded workers from an async app.
 
-## Papilio ecosystem
-
-| Project | Use it for |
-| --- | --- |
-| [Papilio API](https://github.com/amupouya/papilio-api) | Typed HTTP controllers, request validation, and responses. |
-| [Papilio DB](https://github.com/amupouya/papilio-db) | Relational databases, repositories, and scoped sessions. |
-| [Papilio Search](https://github.com/amupouya/papilio-search) | Typed async search with Elasticsearch and Typesense. |
-| [Papilio Tasks](https://github.com/amupouya/papilio-tasks) | Background jobs, scheduled work, and events. |
-| [Papilio Tools](https://github.com/amupouya/papilio-tools) | File I/O, settings, localization, and caching. |
-
-[Release announcements on Telegram](https://t.me/papilio_framework)
-
 ## License
 
 Papilio Security is released under the [MIT license](https://github.com/amupouya/papilio-security/blob/main/LICENSE).

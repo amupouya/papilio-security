@@ -63,18 +63,6 @@ print(passwords.verify_and_update(password, stored_hash))
 خروجی `(True, None)` است. در [راهنمای رمز عبور](https://github.com/amupouya/papilio-security/blob/main/docs/passwords.md) مسیر
 مهاجرت از bcrypt و استفاده از workerهای محدود در برنامهٔ async آمده‌اند.
 
-## مجموعهٔ Papilio
-
-| پروژه | کاربرد |
-| --- | --- |
-| [Papilio API](https://github.com/amupouya/papilio-api/blob/main/README.fa.md) | کنترلرهای تایپ‌دار HTTP، اعتبارسنجی ورودی و پاسخ‌ها |
-| [Papilio DB](https://github.com/amupouya/papilio-db/blob/main/README.fa.md) | دیتابیس رابطه‌ای، repository و مدیریت سشن |
-| [Papilio Search](https://github.com/amupouya/papilio-search/blob/main/README.fa.md) | جست‌وجوی async و تایپ‌دار با Elasticsearch و Typesense |
-| [Papilio Tasks](https://github.com/amupouya/papilio-tasks/blob/main/README.fa.md) | تسک‌های پس‌زمینه، زمان‌بندی و رویدادها |
-| [Papilio Tools](https://github.com/amupouya/papilio-tools/blob/main/README.fa.md) | خواندن و نوشتن فایل، تنظیمات، بومی‌سازی و کش |
-
-[اطلاعیهٔ نسخه‌ها در تلگرام](https://t.me/papilio_framework)
-
 ## مجوز
 
 Papilio Security از [مجوز MIT](https://github.com/amupouya/papilio-security/blob/main/LICENSE) استفاده می‌کند.
